@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Primeira Revolução Francesa</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Estilos Gerais */
+        body {
+            font-family: "Comic Sans MS", "Comic Sans", cursive, sans-serif;
+            line-height: 1.5em;
+            letter-spacing: 0.02em;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        header {
+            background: #2b2b2b;
+            color: #fff;
+            padding: 15px 20px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            box-sizing: border-box;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+        }
+
+        header h1 {
+            margin: 0 0 0 20px;
+            font-size: 24px;
+        }
+
+        /* Botão do Hambúrguer */
+        .nav-toggle {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 24px;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        /* Menu Lateral (Off-Canvas) */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: -250px;
+            width: 250px;
+            height: 100%;
+            background-color: #2b2b2b;
+            color: #fff;
+            transition: left 0.3s ease;
+            z-index: 999;
+            padding-top: 80px;
+            box-sizing: border-box;
+        }
+
+        .sidebar.active {
+            left: 0;
+        }
+
+        .nav-menu {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .nav-menu li a {
+            display: block;
+            padding: 15px 20px;
+            color: #fff;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 16px;
+            transition: background-color 0.3s ease;
+        }
+
+        .nav-menu li a:hover {
+            background-color: #77aaff;
+            color: #2b2b2b;
+        }
+
+        /* Conteúdo Principal (para empurrar quando o menu abre) */
+        .content {
+            margin-left: 0;
+            transition: margin-left 0.3s ease;
+            padding-top: 80px;
+        }
+
+        body.menu-open .content {
+            margin-left: 250px;
+        }
+
+        /* Seções */
+        section {
+            padding: 20px;
+            margin: 20px auto;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            width: 90%;
+            max-width: 960px;
+        }
+
+        section h2 {
+            color: #333;
+            border-bottom: 2px solid #77aaff;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        /* Flexbox para conteúdo da seção (texto e imagem lado a lado) */
+        .section-content-flex {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            align-items: flex-start;
+        }
+
+        .section-content-flex .text-content {
+            flex: 2;
+            min-width: 300px;
+        }
+
+        .section-content-flex .section-image-aside {
+            flex: 1;
+            max-width: 100%;
+            height: auto;
+            border-radius: 5px;
+            box-shadow: 0 0 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .section-content-flex .image-gallery-side {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .section-content-flex .section-image-gallery {
+            max-width: 100%;
+            height: auto;
+            border-radius: 5px;
+            box-shadow: 0 0 8px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Ordem reversa para alternar imagem/texto */
+        .section-content-flex.reverse-order {
+            flex-direction: row-reverse;
+        }
+
+        /* Media Query para telas menores */
+        @media (max-width: 768px) {
+            .section-content-flex {
+                flex-direction: column;
+            }
+
+            .section-content-flex.reverse-order {
+                flex-direction: column;
+            }
+
+            .section-content-flex .text-content,
+            .section-content-flex .section-image-aside,
+            .section-content-flex .image-gallery-side {
+                flex: none;
+                width: 100%;
+            }
+
+            .section-content-flex .section-image-aside {
+                margin: 20px auto;
+            }
+        }
+
+        /* Links em seções */
+        section ul {
+            list-style: disc;
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        section ul li a {
+            color: #007bff;
+            text-decoration: none;
+        }
+
+        section ul li a:hover {
+            text-decoration: underline;
+        }
+
+        /* Gráfico Comparativo */
+        .chart-placeholder {
+            background-color: #e9ecef;
+            border: 1px solid #ccc;
+            padding: 20px;
+            text-align: center;
+            margin-top: 20px;
+            border-radius: 5px;
+        }
+
+        .chart-placeholder h3 {
+            margin-top: 0;
+            color: #444;
+        }
+
+        .chart-label {
+            font-style: italic;
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .bar-chart {
+            display: flex;
+            flex-direction: column;
+            margin-top: 20px;
+            gap: 15px;
+        }
+
+        .bar-pair {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 5px;
+            position: relative;
+        }
+
+        .bar-pair .label {
+            width: 100%;
+            text-align: left;
+            font-weight: bold;
+            color: #555;
+            margin-bottom: 5px;
+            font-size: 1.1em;
+        }
+
+        .bar-pair .bar {
+            height: 30px;
+            border-radius: 3px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            position: relative;
+            display: flex;
+            align-items: center;
+            padding: 0 10px;
+            box-sizing: border-box;
+            color: white;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.4);
+            font-size: 0.9em;
+        }
+
+        /* Cores das barras "Antes" e "Depois" */
+        .bar-pair .bar.before {
+            background-color: #f44336;
+            margin-bottom: 5px;
+        }
+
+        .bar-pair .bar.after {
+            background-color: #4CAF50;
+        }
+
+        .bar-pair .bar-text {
+            position: absolute;
+            left: 10px;
+            white-space: nowrap;
+        }
+
+        .chart-note {
+            margin-top: 20px;
+            font-size: 0.9em;
+            color: #777;
+            font-style: italic;
+        }
+
+
+        /* Quiz Interativo */
+        #quiz-interativo {
+            padding: 20px;
+            margin: 20px auto;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            width: 90%;
+            max-width: 960px;
+        }
+
+        .question-block {
+            margin-bottom: 20px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+            transition: box-shadow 0.3s ease;
+        }
+
+        .question-block p {
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .question-block label {
+            display: block;
+            margin-bottom: 5px;
+            cursor: pointer;
+            padding: 5px;
+            border: 2px solid transparent;
+            border-radius: 5px;
+            transition: background-color 0.3s ease, border-color 0.3s ease;
+        }
+
+        .question-block input[type="radio"] {
+            margin-right: 8px;
+        }
+
+        .check-answer {
+            padding: 8px 15px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background-color 0.3s ease;
+        }
+
+        .check-answer:hover {
+            background-color: #0056b3;
+        }
+
+        .feedback {
+            margin-top: 10px;
+            font-weight: bold;
+            display: none;
+            padding: 5px;
+            border-radius: 5px;
+        }
+
+        .feedback.correct {
+            color: #4CAF50;
+        }
+
+        .feedback.incorrect {
+            color: #f44336;
+        }
+
+        .correct-option {
+            background-color: #e8f5e9;
+            border-color: #4CAF50;
+        }
+
+        .incorrect-option {
+            background-color: #ffebee;
+            border-color: #f44336;
+        }
+
+        /* Footer */
+        footer {
+            padding: 20px;
+            margin-top: 30px;
+            color: #fff;
+            background-color: #2b2b2b;
+            text-align: center;
+            border-top: #77aaff 3px solid;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <button class="nav-toggle" aria-label="Abrir menu">
+                <i class="fas fa-bars"></i>
+            </button>
+            <h1>A Primeira Revolução Francesa</h1>
+        </div>
+    </header>
+
+    <aside class="sidebar">
+        <nav class="main-nav">
+            <ul class="nav-menu">
+                <li><a href="#o-que-e-revolucao">O que é uma revolução?</a></li>
+                <li><a href="#contexto-historico">Contexto histórico</a></li>
+                <li><a href="#como-foi-a-revolucao">Como foi a Revolução Francesa</a></li>
+                <li><a href="#suas-consequencias">Suas consequências</a></li>
+                <li><a href="#quiz-interativo">Quiz Interativo</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main class="content">
+        <section id="o-que-e-revolucao">
+            <h2>O que é uma revolução?</h2>
+            <div class="section-content-flex">
+                <div class="text-content">
+                    <p>
+                        Uma **revolução** é muito mais do que uma simples mudança; é um processo de transformação profunda e muitas vezes violenta que reestrutura as bases de uma sociedade. Diferente de reformas graduais, uma revolução implica uma ruptura radical com a ordem estabelecida, buscando substituir sistemas políticos, econômicos e sociais por novas estruturas e ideologias. Historicamente, as revoluções são marcos temporais que moldaram nações e o mundo, surgindo quando o descontentamento popular atinge um ponto de ebulição, impulsionado por uma combinação de fatores como desigualdade, opressão ou novas ideias filosóficas.
+                    </p>
+                    <p>
+                        Elas podem ser sociais (alterando a estrutura de classes), políticas (mudando o regime de governo) ou econômicas (transformando o modo de produção), mas geralmente envolvem uma combinação desses elementos. A Revolução Francesa, por exemplo, é um dos mais paradigmáticos exemplos de uma revolução que abrangeu todas essas dimensões, abolindo a monarquia, a aristocracia e o sistema feudal e estabelecendo um novo paradigma baseado nos direitos individuais e na soberania popular. Compreender o conceito de revolução é essencial para analisar eventos históricos que levaram a grandes viradas na trajetória humana.
+                    </p>
+                    <p>Para saber mais:</p>
+                    <ul>
+                        <li><a href="https://www.brasilparalelo.com.br/artigos/o-que-significa-revolucao" target="_blank">O que é revolução</a></li>
+                    </ul>
+                </div>
+                <img src="https://cdn.prod.website-files.com/6331f2cd9d4e44f039dc4065/674f25d58a4e31f44aafb755_capa-revolucao-francesa-a-liberdade-guiando-o-povo-delacroix.jpg" alt="Pintura representando um conceito de revolução" class="section-image-aside">
+            </div>
+        </section>
+
+        <section id="contexto-historico">
+            <h2>Contexto histórico</h2>
+            <div class="section-content-flex reverse-order">
+                <img src="https://static.historiadomundo.com.br/2025/07/revolucao-francesa-burguesia-charge.jpg" alt="Pintura de Luís XVI e Maria Antonieta" class="section-image-aside">
+                <div class="text-content">
+                    <p>
+                        A Revolução Francesa, iniciada em 1789, não surgiu do nada, mas foi o resultado de uma complexa teia de problemas que se acumulavam há décadas na França do Antigo Regime. A sociedade era rigidamente dividida em três estados: Primeiro Estado (clero), Segundo Estado (nobreza) e o Terceiro Estado (burguesia, camponeses, artesãos e sans-culottes). Clero e nobreza desfrutavam de vastos privilégios, como a isenção de impostos e o acesso exclusivo a cargos importantes, enquanto o Terceiro Estado, que representava a esmagadora maioria da população (cerca de 97%), arcava com o peso tributário e vivia em condições precárias.
+                    </p>
+                    <p>
+                        A França enfrentava uma grave crise financeira, agravada pelos gastos excessivos da corte real, guerras dispendiosas (como a Guerra dos Sete Anos e o apoio à Independência Americana) e sucessivas colheitas ruins que levaram à fome e ao aumento dos preços dos alimentos, especialmente do pão, item essencial na dieta da população. A monarquia absolutista de Luís XVI e Maria Antonieta, símbolo da ostentação e da desconexão com os problemas do povo, contribuía para a crescente insatisfação. Além disso, as ideias do Iluminismo, que defendiam a razão, a liberdade, a igualdade e criticavam o absolutismo e os privilégios, circulavam amplamente e forneciam a base ideológica para questionar a ordem vigente.
+                    </p>
+                    <p>Para saber mais:</p>
+                    <ul>
+                        <li><a href="https://www.nationalgeographicbrasil.com/historia/2024/09/qual-foi-a-origem-da-revolucao-francesa" target="_blank">Qual foi a origem da revolução francesa</a></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="como-foi-a-revolucao">
+            <h2>Como foi a Revolução Francesa</h2>
+            <div class="section-content-flex">
+                <div class="text-content">
+                    <p>
+                        A Revolução Francesa pode ser dividida em várias fases, começando com a convocação dos Estados Gerais em 1789 para resolver a crise fiscal. A divergência sobre o sistema de votação levou à formação da Assembleia Nacional, que se autoproclamou soberana. O estopim simbólico da revolução foi a **Queda da Bastilha** em 14 de julho de 1789, uma prisão que representava o absolutismo real. Esse evento impulsionou a abolição dos privilégios feudais e a promulgação da Declaração dos Direitos do Homem e do Cidadão em agosto de 1789, que estabeleceu princípios de liberdade, igualdade e fraternidade.
+                    </p>
+                    <p>
+                        A monarquia constitucional foi estabelecida em 1791, mas a tentativa de fuga de Luís XVI e a crescente radicalização política levaram à queda da monarquia em 1792 e à proclamação da República. Seguiu-se a fase da Convenção Nacional (1792-1795), marcada pela execução do rei Luís XVI e pelo período do Terror (1793-1794), liderado por Maximilien Robespierre e os jacobinos, que buscavam eliminar os inimigos da revolução, resultando em milhares de execuções. Após a queda de Robespierre, o Diretório (1795-1799) assumiu o poder, uma fase mais conservadora. A instabilidade política e as guerras externas culminaram no Golpe de 18 de Brumário de 1799, que colocou Napoleão Bonaparte no poder, encerrando o período revolucionário e dando início à era napoleônica.
+                    </p>
+                    <p>Para saber mais:</p>
+                    <ul>
+                        <li><a href="https://www.todamateria.com.br/revolucao-francesa/" target="_blank">Informações sobre a revolução francesa no geral</a></li>
+                    </ul>
+                </div>
+                <div class="image-gallery-side">
+                    <img src="https://static.todamateria.com.br/upload/ba/st/bastilha-cke.jpg" alt="Queda da Bastilha" class="section-image-gallery">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/e/e4/Ex%C3%A9cution_de_Marie-Antoinette%2C_Mus%C3%A9e_de_la_R%C3%A9volution_fran%C3%A7aise_-_Vizille.jpg" alt="Declaração dos Direitos do Homem e do Cidadão" class="section-image-gallery">
+                </div>
+            </div>
+        </section>
+
+        <section id="suas-consequencias">
+            <h2>Suas consequências</h2>
+            <div class="text-content">
+                <p>
+                    As consequências da Revolução Francesa foram **profundas e reverberaram por toda a Europa e o mundo**. Na própria França, o evento significou o **fim do absolutismo monárquico**, da sociedade estamental baseada em privilégios de nascimento e dos resquícios do feudalismo. A Igreja, que antes detinha grande poder político e econômico, teve suas terras confiscadas e seu papel redefinido, com padres se tornando funcionários do Estado.
+                </p>
+                <p>
+                    A Revolução **difundiu os ideais iluministas** de liberdade, igualdade e fraternidade, presentes na Declaração dos Direitos do Homem e do Cidadão. Estes ideais inspiraram movimentos revolucionários e de independência em diversas partes do globo, como na América Latina. O evento também marcou a ascensão da burguesia ao poder político e a consolidação de ideias republicanas e democráticas, mesmo que de forma instável no início. O surgimento do nacionalismo e a reformulação das leis (como os códigos civis influenciados por Napoleão) são outras heranças importantes, que ainda impactam as relações no nosso mundo contemporâneo.
+                </p>
+            </div>
+            <div class="chart-placeholder">
+                <h3>Impactos da Revolução Francesa: Antes e Depois</h3>
+                <p class="chart-label">Comparativo das Condições e Estruturas</p>
+                <div class="bar-chart">
+                    <div class="bar-pair">
+                        <span class="label">Direitos Individuais</span>
+                        <div class="bar before" style="width: 20%;"><span class="bar-text">Antes (Limitados)</span></div>
+                        <div class="bar after" style="width: 85%;"><span class="bar-text">Depois (Ampliados)</span></div>
+                    </div>
+                    <div class="bar-pair">
+                        <span class="label">Poder da Nobreza/Clero</span>
+                        <div class="bar before" style="width: 90%;"><span class="bar-text">Antes (Alto)</span></div>
+                        <div class="bar after" style="width: 15%;"><span class="bar-text">Depois (Reduzido)</span></div>
+                    </div>
+                    <div class="bar-pair">
+                        <span class="label">Sociedade</span>
+                        <div class="bar before" style="width: 80%;"><span class="bar-text">Antes (Estamental)</span></div>
+                        <div class="bar after" style="width: 70%;"><span class="bar-text">Depois (Mais Equitativa)</span></div>
+                    </div>
+                    <div class="bar-pair">
+                        <span class="label">Participação Política</span>
+                        <div class="bar before" style="width: 10%;"><span class="bar-text">Antes (Restrita)</span></div>
+                        <div class="bar after" style="width: 60%;"><span class="bar-text">Depois (Ampliada)</span></div>
+                    </div>
+                </div>
+                <p class="chart-note">Representação simplificada das mudanças em diversas áreas</p>
+            </div>
+        </section>
+
+        <section id="quiz-interativo">
+            <h2>Quiz Interativo</h2>
+            <p>Teste seus conhecimentos sobre a Revolução Francesa!</p>
+            <div class="quiz-container">
+                <div class="question-block">
+                    <p>1. Qual era a principal divisão social da França no Antigo Regime?</p>
+                    <label><input type="radio" name="q1" value="a"> Patriciado e Plebe</label><br>
+                    <label><input type="radio" name="q1" value="b"> Três Estados: Clero, Nobreza e Terceiro Estado</label><br>
+                    <label><input type="radio" name="q1" value="c"> Monarcas e Súditos</label><br>
+                    <label><input type="radio" name="q1" value="d"> Burguesia e Proletariado</label><br>
+                    <button class="check-answer" data-question="q1">Verificar</button>
+                    <div class="feedback" id="feedback-q1"></div>
+                </div>
+
+                <div class="question-block">
+                    <p>2. Além da crise financeira, qual outro fator social contribuía para o descontentamento popular?</p>
+                    <label><input type="radio" name="q2" value="a"> A falta de guerras</label><br>
+                    <label><input type="radio" name="q2" value="b"> O excesso de religiosidade</label><br>
+                    <label><input type="radio" name="q2" value="c"> Fome e aumento dos preços dos alimentos</label><br>
+                    <label><input type="radio" name="q2" value="d"> O grande poder da burguesia</label><br>
+                    <button class="check-answer" data-question="q2">Verificar</button>
+                    <div class="feedback" id="feedback-q2"></div>
+                </div>
+
+                <div class="question-block">
+                    <p>3. As ideias de qual movimento intelectual serviram de base ideológica para a Revolução?</p>
+                    <label><input type="radio" name="q3" value="a"> Romantismo</label><br>
+                    <label><input type="radio" name="q3" value="b"> Iluminismo</label><br>
+                    <label><input type="radio" name="q3" value="c"> Mercantilismo</label><br>
+                    <label><input type="radio" name="q3" value="d"> Absolutismo</label><br>
+                    <button class="check-answer" data-question="q3">Verificar</button>
+                    <div class="feedback" id="feedback-q3"></div>
+                </div>
+
+                <div class="question-block">
+                    <p>4. Qual evento marcou o início simbólico da Revolução Francesa?</p>
+                    <label><input type="radio" name="q4" value="a"> A Convocação dos Estados Gerais</label><br>
+                    <label><input type="radio" name="q4" value="b"> O Golpe de 18 de Brumário</label><br>
+                    <label><input type="radio" name="q4" value="c"> A Queda da Bastilha</label><br>
+                    <label><input type="radio" name="q4" value="d"> A Proclamação da República</label><br>
+                    <button class="check-answer" data-question="q4">Verificar</button>
+                    <div class="feedback" id="feedback-q4"></div>
+                </div>
+
+                <div class="question-block">
+                    <p>5. Quem liderou o período do Terror (1793-1794)?</p>
+                    <label><input type="radio" name="q5" value="a"> Napoleão Bonaparte</label><br>
+                    <label><input type="radio" name="q5" value="b"> Luís XVI</label><br>
+                    <label><input type="radio" name="q5" value="c"> Maximilien Robespierre</label><br>
+                    <label><input type="radio" name="q5" value="d"> Voltaire</label><br>
+                    <button class="check-answer" data-question="q5">Verificar</button>
+                    <div class="feedback" id="feedback-q5"></div>
+                </div>
+
+                <div class="question-block">
+                    <p>6. Qual foi uma das principais consequências da Revolução Francesa na França?</p>
+                    <label><input type="radio" name="q6" value="a"> A manutenção do absolutismo</label><br>
+                    <label><input type="radio" name="q6" value="b"> O fim da sociedade estamental</label><br>
+                    <label><input type="radio" name="q6" value="c"> O aumento dos privilégios da nobreza</label><br>
+                    <label><input type="radio" name="q6" value="d"> O fortalecimento da Igreja</label><br>
+                    <button class="check-answer" data-question="q6">Verificar</button>
+                    <div class="feedback" id="feedback-q6"></div>
+                </div>
+
+                <div class="question-block">
+                    <p>7. Quais princípios a Declaração dos Direitos do Homem e do Cidadão estabeleceu?</p>
+                    <label><input type="radio" name="q7" value="a"> Monarquia, Feudalismo e Teocentrismo</label><br>
+                    <label><input type="radio" name="q7" value="b"> Liberdade, Igualdade e Fraternidade</label><br>
+                    <label><input type="radio" name="q7" value="c"> Honra, Lealdade e Tradição</label><br>
+                    <label><input type="radio" name="q7" value="d"> Ordem, Progresso e Poder</label><br>
+                    <button class="check-answer" data-question="q7">Verificar</button>
+                    <div class="feedback" id="feedback-q7"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Revolução Francesa. Todos os direitos reservados.</p>
+    </footer>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const navToggle = document.querySelector('.nav-toggle');
+            const sidebar = document.querySelector('.sidebar');
+            const body = document.body;
+
+            // Lógica para o menu lateral (sidebar)
+            navToggle.addEventListener('click', () => {
+                sidebar.classList.toggle('active');
+                body.classList.toggle('menu-open');
+            });
+
+            // Fechar o menu ao clicar em um link
+            document.querySelectorAll('.nav-menu a').forEach(item => {
+                item.addEventListener('click', () => {
+                    sidebar.classList.remove('active');
+                    body.classList.remove('menu-open');
+                });
+            });
+            
+            // Lógica para o quiz
+            const quizContainer = document.querySelector('.quiz-container');
+
+            const correctAnswers = {
+                q1: 'b',
+                q2: 'c',
+                q3: 'b',
+                q4: 'c',
+                q5: 'c',
+                q6: 'b',
+                q7: 'b'
+            };
+
+            quizContainer.addEventListener('click', (event) => {
+                if (event.target.classList.contains('check-answer')) {
+                    const button = event.target;
+                    const questionId = button.dataset.question;
+                    const questionBlock = button.closest('.question-block');
+                    const feedbackDiv = questionBlock.querySelector('.feedback');
+                    const selectedOption = questionBlock.querySelector(`input[name="${questionId}"]:checked`);
+                    
+                    // Remove classes de feedback anteriores de todas as opções
+                    questionBlock.querySelectorAll('label').forEach(label => {
+                        label.classList.remove('correct-option', 'incorrect-option');
+                    });
+
+                    if (!selectedOption) {
+                        feedbackDiv.textContent = 'Por favor, selecione uma opção.';
+                        feedbackDiv.style.display = 'block';
+                        feedbackDiv.classList.add('incorrect');
+                        return;
+                    }
+
+                    const isCorrect = selectedOption.value === correctAnswers[questionId];
+
+                    if (isCorrect) {
+                        feedbackDiv.textContent = 'Correto!';
+                        feedbackDiv.classList.add('correct');
+                        selectedOption.closest('label').classList.add('correct-option');
+                    } else {
+                        feedbackDiv.textContent = 'Incorreto.';
+                        feedbackDiv.classList.add('incorrect');
+                        selectedOption.closest('label').classList.add('incorrect-option');
+                        
+                        // Destaca a resposta correta
+                        const correctLabel = questionBlock.querySelector(`input[value="${correctAnswers[questionId]}"]`).closest('label');
+                        correctLabel.classList.add('correct-option');
+                    }
+                    feedbackDiv.style.display = 'block';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
